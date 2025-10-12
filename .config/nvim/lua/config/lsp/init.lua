@@ -85,7 +85,7 @@ local capabilities = require("cmp_nvim_lsp").default_capabilities()
 -- ----------------------------------------------------
 require("mason").setup()
 require("mason-lspconfig").setup({
-	automatic_enable = false,
+	automatic_enable = true,
 })
 
 -- ----------------------------------------------------
