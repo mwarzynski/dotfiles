@@ -3,7 +3,8 @@ return {
 	{ "folke/neoconf.nvim", cmd = "Neoconf" },
 	"RRethy/nvim-base16",
 	"mbbill/undotree",
-	{ "nvim-telescope/telescope.nvim", tag = "0.1.8", dependencies = { "nvim-lua/plenary.nvim" } },
+	-- Tracks master: the tagged releases still call APIs deprecated in Neovim 0.13.
+	{ "nvim-telescope/telescope.nvim", branch = "master", dependencies = { "nvim-lua/plenary.nvim" } },
 	"folke/todo-comments.nvim",
 
 	require("config.lazy.packages.p_git"),

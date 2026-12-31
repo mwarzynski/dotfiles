@@ -5,15 +5,7 @@ return {
 		build = ":TSUpdate",
 	},
 
-	-- LSP
-	"williamboman/mason.nvim",
-	{
-		"williamboman/mason-lspconfig.nvim",
-		dependencies = {
-			"williamboman/mason.nvim",
-			"neovim/nvim-lspconfig",
-		},
-	},
+	-- LSP (server definitions only; servers themselves come from the system package manager)
 	"neovim/nvim-lspconfig",
 
 	-- Autocompletion

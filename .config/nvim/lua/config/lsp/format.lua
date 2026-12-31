@@ -1,13 +1,11 @@
--- Format the source code on leader-f
-vim.keymap.set("v", "<leader>f", function()
+-- Format the source code on leader-f (whole buffer in normal mode, selection in visual mode)
+vim.keymap.set({ "n", "v" }, "<leader>f", function()
 	vim.lsp.buf.format()
 end)
 
 local null_ls = require("null-ls")
 
 local M = {}
-
-local augroup = vim.api.nvim_create_augroup("LspFormatting", {})
 
 function M.setup(on_attach)
 	null_ls.setup({
@@ -35,34 +33,18 @@ function M.setup(on_attach)
 				end,
 			}),
 
-			-- Typescript (prettier)
-			null_ls.builtins.formatting.prettierd,
+			-- Typescript (prettier); disabled: `prettierd` is not installed
+			-- null_ls.builtins.formatting.prettierd,
 
 			-- C / C++
 			null_ls.builtins.formatting.clang_format,
 
-			-- Lua
-			null_ls.builtins.formatting.stylua,
+			-- Lua; disabled: `stylua` is not installed
+			-- null_ls.builtins.formatting.stylua,
 		},
-		on_attach = function(client, bufnr)
-			if client.supports_method("textDocument/formatting") then
-				vim.api.nvim_clear_autocmds({ group = augroup, buffer = bufnr })
-				vim.api.nvim_create_autocmd("BufWritePre", {
-					group = augroup,
-					buffer = bufnr,
-					callback = function()
-						-- Check the global flag before formatting
-						if vim.g.auto_save_modifications_enabled ~= false then
-							vim.lsp.buf.format({ bufnr = bufnr, timeout_ms = 2000 }) -- [cite: 22]
-						end
-					end,
-				})
-			end
-
-			if on_attach then
-				on_attach(client, bufnr)
-			end
-		end,
+		-- The shared on_attach sets up the keymaps and the format-on-save autocmd,
+		-- so nothing is registered here (a second autocmd would format twice per save).
+		on_attach = on_attach,
 	})
 end
 
